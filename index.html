@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Smart Auth System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="container">
+    <div class="form-box" id="authBox">
+      <div class="button-box">
+        <div id="btn"></div>
+        <button class="toggle-btn" onclick="showLogin()">Login</button>
+        <button class="toggle-btn" onclick="showRegister()">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login" class="input-group" onsubmit="login(event)">
+        <input type="text" class="input-field" id="login-user" placeholder="Username" required>
+        <input type="password" class="input-field" id="login-pass" placeholder="Password" required>
+        <div class="password-toggle">
+          <input type="checkbox" onclick="togglePassword('login-pass')"> Show Password
+        </div>
+        <label><input type="checkbox" id="rememberMe"> Remember Me</label>
+        <p class="error" id="loginError"></p>
+        <button type="submit" class="submit-btn">Login</button>
+      </form>
+
+      <!-- Register Form -->
+      <form id="register" class="input-group" onsubmit="register(event)">
+        <input type="text" class="input-field" id="reg-user" placeholder="Username" required>
+        <input type="email" class="input-field" id="reg-email" placeholder="Email" required>
+        <input type="password" class="input-field" id="reg-pass" placeholder="Password" required onkeyup="checkStrength(this.value)">
+        <input type="password" class="input-field" id="reg-confirm" placeholder="Confirm Password" required>
+        <div class="password-toggle">
+          <input type="checkbox" onclick="togglePassword('reg-pass'); togglePassword('reg-confirm')"> Show Password
+        </div>
+        <div class="strength" id="strength"></div>
+
+        <label class="upload-label">
+          Upload Profile Picture
+          <input type="file" id="profile-pic" accept="image/*" onchange="previewImage(event)">
+        </label>
+        <img id="preview" class="preview-image" src="" alt="Preview">
+
+        <p class="error" id="regError"></p>
+        <button type="submit" class="submit-btn"
